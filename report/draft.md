@@ -29,4 +29,8 @@ The Main class provides a simple console menu. Users can add records, mine block
 
 ## Contribution
 
-I configured the Java project, created the GitHub repository, ran the tests and demonstrated the blockchain functionality. ChatGPT was used as a coding assistant to generate the source code and prepare the documentation.
+I configured the project, created the GitHub repository, tested the program and demonstrated its functionality.
+
+## AI Disclosure
+
+I used ChatGPT as a coding assistant during the project. Details are provided in PROMPTS.md.

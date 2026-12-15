@@ -47,7 +47,7 @@ Both clients use the same `chain.txt` file.
 
 Run `BlockchainTest.java` in a working directory without an existing `chain.txt` file.
 
-All 17 automated checks passed successfully. The avalanche effect test showed that 122 out of 256 bits changed.
+All 16 automated checks passed successfully. The avalanche effect test showed that 122 out of 256 bits changed.
 
 ## Limitations
 
@@ -57,9 +57,9 @@ All 17 automated checks passed successfully. The avalanche effect test showed th
 - Simultaneous mining is not supported.
 - There is no real blockchain network.
 
-## Development Contribution
+## AI Disclosure
 
-The source code was generated with assistance from ChatGPT. The student configured the project, ran the program, tested its functionality, and performed the demonstration.
+I used ChatGPT as a coding assistant during the project. Details are provided in PROMPTS.md. I tested the program and verified its functionality.
 
 ## Warning
 
