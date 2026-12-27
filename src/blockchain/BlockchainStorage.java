@@ -1,6 +1,9 @@
 package blockchain;
 
+import transaction.Transaction;
+
 import java.io.IOException;
+import java.math.BigInteger;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -8,14 +11,16 @@ import java.util.List;
 
 public class BlockchainStorage {
 
-    private static final Path FILE = Path.of("chain.txt");
+    public static final Path FILE = Path.of("chain-pos.txt");
 
-    public static boolean exists() {
-        return Files.exists(FILE);
+    public static boolean exists(Path file) {
+
+        return Files.exists(file);
     }
 
-    public static void save(List<Block> blocks,
-                            List<String> waitingRecords) throws IOException {
+    public static void save(Path file, List<Block> blocks,
+                            List<Transaction> waitingTransactions)
+            throws IOException {
 
         List<String> lines = new ArrayList<>();
 
@@ -27,67 +32,105 @@ public class BlockchainStorage {
             lines.add(String.valueOf(block.timestamp));
             lines.add(block.previousHash);
             lines.add(block.merkleRoot);
-            lines.add(block.miner);
-            lines.add(String.valueOf(block.nonce));
+            lines.add(block.validator);
             lines.add(block.hash);
 
-            lines.add(String.valueOf(block.records.size()));
-            lines.addAll(block.records);
+            lines.add(block.signature == null
+                    ? "-" : block.signature.toString(16));
+
+            lines.add(String.valueOf(block.transactions.size()));
+
+            for (Transaction transaction : block.transactions) {
+                lines.add(transaction.serialize());
+            }
         }
 
-        lines.add(String.valueOf(waitingRecords.size()));
-        lines.addAll(waitingRecords);
+        lines.add(String.valueOf(waitingTransactions.size()));
 
-        Files.write(FILE, lines);
+        for (Transaction transaction : waitingTransactions) {
+            lines.add(transaction.serialize());
+        }
+
+        Files.write(file, lines);
     }
 
-    public static void load(List<Block> blocks,
-                            List<String> waitingRecords) throws IOException {
+    public static void load(
+            Path file,
+            List<Block> blocks,
+            List<Transaction> waitingTransactions)
+            throws IOException {
 
         blocks.clear();
-        waitingRecords.clear();
+        waitingTransactions.clear();
 
-        if (!exists()) {
+        if (!exists(file)) {
             return;
         }
 
-        List<String> lines = Files.readAllLines(FILE);
+        List<String> lines = Files.readAllLines(file);
 
         int index = 0;
         int blockCount = Integer.parseInt(lines.get(index++));
 
         for (int i = 0; i < blockCount; i++) {
 
-            int number = Integer.parseInt(lines.get(index++));
-            long timestamp = Long.parseLong(lines.get(index++));
-            String previousHash = lines.get(index++);
-            String merkleRoot = lines.get(index++);
-            String miner = lines.get(index++);
-            int nonce = Integer.parseInt(lines.get(index++));
-            String hash = lines.get(index++);
+            try {
 
-            int recordCount = Integer.parseInt(lines.get(index++));
+                int number = Integer.parseInt(lines.get(index++));
+                long timestamp = Long.parseLong(lines.get(index++));
 
-            List<String> records = new ArrayList<>();
+                String previousHash = lines.get(index++);
+                String merkleRoot = lines.get(index++);
+                String validator = lines.get(index++);
+                String hash = lines.get(index++);
+                String signature = lines.get(index++);
 
-            for (int j = 0; j < recordCount; j++) {
-                records.add(lines.get(index++));
+                int transactionCount = Integer.parseInt(
+                        lines.get(index++)
+                );
+
+                List<Transaction> transactions = new ArrayList<>();
+
+                for (int j = 0; j < transactionCount; j++) {
+
+                    transactions.add(Transaction.deserialize(
+                            lines.get(index++)
+                    ));
+                }
+
+                Block block = new Block(
+                        number, timestamp, previousHash,
+                        validator, transactions
+                );
+
+                block.merkleRoot = merkleRoot;
+                block.hash = hash;
+
+                if (!signature.equals("-")) {
+                    block.signature = new BigInteger(signature, 16);
+                }
+
+                blocks.add(block);
+
+            } catch (RuntimeException e) {
+
+                throw new IOException(
+                        "Block " + i + ": invalid stored data", e
+                );
             }
-
-            Block block = new Block(number, timestamp,
-                    previousHash, miner, records);
-
-            block.merkleRoot = merkleRoot;
-            block.nonce = nonce;
-            block.hash = hash;
-
-            blocks.add(block);
         }
 
         int waitingCount = Integer.parseInt(lines.get(index++));
 
         for (int i = 0; i < waitingCount; i++) {
-            waitingRecords.add(lines.get(index++));
+
+            waitingTransactions.add(Transaction.deserialize(
+                    lines.get(index++)
+            ));
+        }
+
+        if (index != lines.size()) {
+            throw new IOException("Invalid blockchain file");
         }
     }
 }
