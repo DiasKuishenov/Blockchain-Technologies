@@ -29,3 +29,21 @@ ChatGPT
 ## Student Contribution
 
 Project configuration, repository setup, program execution, testing, manual blockchain modification, verification, and demonstration.
+
+## Assignment 2
+
+### Requests
+
+- Implement RSA encryption and digital signatures.
+- Implement accounts, wallets and UTXO transactions.
+- Replace Proof of Work with Proof of Stake.
+- Implement blockchain verification and attack tests.
+- Help test the console application and prepare documentation.
+
+### Generated Code
+
+The implementation and tests for Assignment 2 were generated with ChatGPT assistance.
+
+### Student Contribution
+
+Project configuration, manual integration, Git commits, program execution, testing, demonstration and screenshots.

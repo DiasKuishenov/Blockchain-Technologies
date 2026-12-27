@@ -1,31 +1,34 @@
-# Blockchain Technologies — Assignment 1
+
+# Blockchain Technologies — Assignment 2
 
 ## Project Description
 
-This project is a simple Bitcoin-style blockchain implemented in Java. It demonstrates cryptographic hashing, Merkle trees, Proof of Work, mining, and blockchain verification.
+This project extends the blockchain from Assignment 1 by adding RSA encryption, digital signatures, wallets, UTXO transactions and Proof of Stake consensus.
 
 ## Features
 
-- SHA-256 implementation without cryptographic libraries.
-- Merkle tree and Merkle proof.
-- Genesis block creation.
-- Mining with Proof of Work.
-- Mining reward of 50 units.
+- SHA-256 and Merkle tree.
+- RSA encryption and decryption.
+- Digital signatures.
+- Accounts and wallet storage.
+- UTXO transactions.
+- Coin transfers, staking and unstaking.
+- Proof of Stake consensus.
 - Blockchain verification.
-- Shared file storage for multiple clients.
-- Console interface.
+- Block and transaction explorer.
+- Shared blockchain file for multiple clients.
 
 ## Project Structure
 
-| File | Description |
+| Folder | Description |
 |---|---|
-| SHA256.java | SHA-256 hash function |
-| MerkleTree.java | Merkle root and Merkle proof |
-| Block.java | Block structure and header |
-| BlockchainStorage.java | Saving and loading blockchain data |
-| Blockchain.java | Mining and blockchain verification |
-| Main.java | Console interface |
-| BlockchainTest.java | Automated tests |
+| hashing | SHA-256 hash function |
+| crypto | RSA and digital signatures |
+| wallet | Accounts and wallet storage |
+| transaction | Transactions and UTXO verification |
+| blockchain | Blocks, storage, Merkle tree and Proof of Stake |
+| client | Console interface |
+| tests | Automated tests |
 
 ## Requirements
 
@@ -35,26 +38,31 @@ This project is a simple Bitcoin-style blockchain implemented in Java. It demons
 ## How to Run
 
 1. Open the project in IntelliJ IDEA.
-2. Run `Main.java`.
-3. Enter a miner name.
+2. Run Main.java.
+3. Enter a wallet name or use the default name.
 4. Select an operation from the console menu.
 
-To run two clients, enable **Allow multiple instances** in the run configuration.
+To run two clients, enable Allow multiple instances in the run configuration.
 
-Both clients use the same `chain.txt` file.
+Both clients use the same chain-pos.txt file and separate wallet files.
 
 ## Testing
 
-Run `BlockchainTest.java` in a working directory without an existing `chain.txt` file.
+- RSATest.java
+- DigitalSignatureTest.java
+- WalletTest.java
+- TransactionTest.java
+- BlockchainTest.java
+- ProofOfStakeTest.java
+- AttackTest.java
 
-All 16 automated checks passed successfully. The avalanche effect test showed that 122 out of 256 bits changed.
+All automated tests passed successfully. The Proof of Stake experiment was performed with 100 blocks.
 
 ## Limitations
 
-- The mining difficulty is fixed at two hexadecimal zeros.
-- Transactions are stored as simple text records.
-- Digital signatures and account balances are not implemented.
-- Simultaneous mining is not supported.
+- Wallet files are not encrypted.
+- RSA is implemented for educational purposes.
+- Simultaneous block creation is not supported.
 - There is no real blockchain network.
 
 ## AI Disclosure
